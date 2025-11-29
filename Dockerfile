@@ -1,11 +1,11 @@
 # Build stage
-FROM gradle:8.6-jdk17 AS build
+FROM gradle:8.6-jdk21 AS build
 WORKDIR /app
 COPY . .
 RUN gradle bootJar
 
 # Runtime stage
-FROM eclipse-temurin:17-jre-alpine
+FROM eclipse-temurin:21-jre-alpine
 WORKDIR /app
 COPY --from=build /app/build/libs/*.jar app.jar
 ENV PORT=8080
